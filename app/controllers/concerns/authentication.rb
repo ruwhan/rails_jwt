@@ -37,7 +37,7 @@ module Authentication
 
   def decode
     token = get_token
-    JWT.decode(token, Rails.application.credentials.jwt_secret)[0]
+    JWT.decode(token, Rails.application.credentials.jwt_secret, 'HS256')
   end
 
 private
@@ -46,14 +46,19 @@ private
   end
 
   def current_user 
-    decode
+    decoded = decode
+    decoded.first["data"]
   end
 
   def authenticate
-    if current_user
-      current_user
-    else
-      render json: { error: "Unauthorized" }, status: :unauthorized
+    begin
+      if current_user
+        current_user
+      else
+        render json: { error: "Unauthorized" }, status: :unauthorized
+      end
+    rescue JWT::ExpiredSignature
+      render json: { error: "Token has expired" }, status: :unauthorized
     end
   end
 end
