@@ -16,7 +16,7 @@ module Authentication
     JWT.encode(
       { 
         data: { 
-          user_id: payload.id, 
+          id: payload.id, 
           email_address: payload.email_address 
         }, 
         exp: now + 3.minutes.to_i,

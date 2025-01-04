@@ -6,6 +6,10 @@ Rails.application.routes.draw do
       collection do
         get :me
       end
+
+      member do 
+        resources :to_do_items
+      end
     end
   end
 
