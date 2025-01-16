@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   namespace :v1 do
     resources :auth, only: [:create, :destroy]
-    resources :users do 
+    resources :users, only: [] do 
       collection do
         get :me
       end

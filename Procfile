@@ -1,1 +1,1 @@
-web: PORT=5000 bin/rails server -p $PORT
+web: bin/rails server -p $PORT
