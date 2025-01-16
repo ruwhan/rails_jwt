@@ -47,7 +47,7 @@ private
 
   def current_user 
     decoded = decode
-    decoded.first["data"]
+    decoded.first["data"].with_indifferent_access
   end
 
   def authenticate

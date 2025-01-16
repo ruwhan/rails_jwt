@@ -4,7 +4,7 @@ module V1
 
     # GET /to_do_items
     def index
-      @to_do_items = ToDoItem.owned_by(current_user["id"])
+      @to_do_items = ToDoItem.owned_by(current_user[:id])
 
       render json: @to_do_items
     end
@@ -18,7 +18,7 @@ module V1
     def create
       @to_do_item = ToDoItem.new(to_do_item_params)
       logger.debug "current_user: #{current_user.inspect}"
-      @to_do_item.user_id = current_user["id"]
+      @to_do_item.user_id = current_user[:id]
 
       if @to_do_item.save
         render json: @to_do_item, status: :created
@@ -44,7 +44,7 @@ module V1
     private
       # Use callbacks to share common setup or constraints between actions.
       def set_to_do_item
-        @to_do_item = ToDoItem.owned_by(current_user["id"]).find(params.expect(:id))
+        @to_do_item = ToDoItem.owned_by(current_user[:id]).find(params.expect(:id))
       end
 
       # Only allow a list of trusted parameters through.
