@@ -19,7 +19,7 @@ module Authentication
           id: payload.id, 
           email_address: payload.email_address 
         }, 
-        exp: now + 3.minutes.to_i,
+        exp: now + 12.hours.to_i,
         iat: now,
         iss: "rails_jwt_api",
         aud: "rails_jwt_client",
